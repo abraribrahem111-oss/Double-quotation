@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+/* Project colors. Use them as classes: bg-ink, text-contest, border-line ... */
+@theme {
+  --color-ink: #10204a;
+  --color-ink-soft: #55607d;
+  --color-paper: #f7f9fd;
+  --color-line: #c9d2e6;
+  --color-contest: #1c50d4;
+  --color-contest-dark: #153fa9;
+  --color-balloon-yellow: #ffc933;
+  --color-balloon-red: #ef4b4b;
+  --color-balloon-sky: #6cb8ff;
+  --color-danger: #b92525;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+}
