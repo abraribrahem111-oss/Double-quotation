@@ -1,6 +1,6 @@
 import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import SkillBalloons from '../components/SkillBalloons.jsx'
 
 const inputClass =
@@ -68,6 +68,7 @@ function Tab({ to, children }) {
 
 function AuthPage({ mode }) {
   const isRegister = mode === 'register'
+    const navigate = useNavigate()
   const [values, setValues] = useState({ fullName: '', email: '', password: '', confirm: '' })
   const [errors, setErrors] = useState({})
   const [showPassword, setShowPassword] = useState(false)
@@ -88,6 +89,10 @@ function AuthPage({ mode }) {
     if (firstInvalid) {
       setNotice('')
       event.currentTarget.elements[firstInvalid].focus()
+      return
+    }
+        if (isRegister) {
+      navigate('/onboarding')
       return
     }
     // TODO: call Supabase Auth here (signUp / signInWithPassword).
