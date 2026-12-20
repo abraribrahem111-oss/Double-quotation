@@ -9,6 +9,14 @@ const modes = [
   { id: 'solo', title: 'Solo training', text: 'I want to train on my own.' },
   { id: 'team', title: 'Team training', text: 'I want to train with a team.' },
 ]
+const icpcLanguages = ['C++', 'Java', 'Python', 'C', 'Kotlin']
+
+const moreLanguages = [
+  'Assembly', 'C#', 'D', 'Dart', 'Delphi', 'Elixir', 'Erlang', 'F#', 'Fortran',
+  'Go', 'Haskell', 'JavaScript', 'Julia', 'Lua', 'MATLAB', 'OCaml', 'Pascal',
+  'Perl', 'PHP', 'R', 'Ruby', 'Rust', 'Scala', 'Swift', 'TypeScript',
+  'Visual Basic',
+]
 function OnboardingPage() {
   const [university, setUniversity] = useState('')
   const [country, setCountry] = useState('Egypt')
@@ -17,6 +25,9 @@ function OnboardingPage() {
     const [level, setLevel] = useState('')
       const [mode, setMode] = useState('')
         const [step, setStep] = useState(1)
+          const [language, setLanguage] = useState('')
+  const [hours, setHours] = useState('')
+  const [codeforces, setCodeforces] = useState('')
 
   useEffect(() => {
     fetch('/universities.json')
@@ -32,7 +43,9 @@ function OnboardingPage() {
   
   function handleContinue(e) {
     e.preventDefault()
-    setStep(step + 1)
+        if (step < 4) {
+      setStep(step + 1)
+    }
   }
 
   return (
@@ -174,7 +187,67 @@ function OnboardingPage() {
               </>
       )}
 
-      {step === 4 && <h1 className="text-3xl font-bold">You are all set</h1>}
+      {step === 4 && (
+        <>
+          <h1 className="text-3xl font-bold">Your training details</h1>
+
+          <label htmlFor="language" className="mt-8 block font-semibold">
+            Preferred programming language
+          </label>
+          <select
+            id="language"
+            required
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            className="mt-2 h-12 w-full rounded-lg border border-line bg-white px-3"
+          >
+            <option value="">Choose a language</option>
+                        <optgroup label="Most used in ICPC">
+              {icpcLanguages.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="More languages">
+              {moreLanguages.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </optgroup>
+            <option value="Other">Other</option>
+          </select>
+
+          <label htmlFor="hours" className="mt-8 block font-semibold">
+            Training hours per week
+          </label>
+          <input
+            id="hours"
+            type="number"
+            min="1"
+            max="60"
+            required
+            value={hours}
+            onChange={(e) => setHours(e.target.value)}
+            className="mt-2 h-12 w-full rounded-lg border border-line bg-white px-3"
+          />
+
+          <label htmlFor="codeforces" className="mt-8 block font-semibold">
+            Codeforces username (optional)
+          </label>
+          <input
+          id="codeforces"
+            autoComplete="off"
+            value={codeforces}
+            onChange={(e) => setCodeforces(e.target.value)}
+            className="mt-2 h-12 w-full rounded-lg border border-line bg-white px-3"
+          />
+                    <p className="mt-2 text-sm text-ink-soft">
+            Your public name on codeforces.com. Leave it empty if you do not have an account.
+          </p>
+        </>
+      )}
 
       <div className="mt-8 flex gap-3">
         {step > 1 && (
@@ -186,7 +259,7 @@ function OnboardingPage() {
             Back
           </button>
         )}
-        {step < 4 && (
+        {step < 5 && (
           <button
             type="submit"
             className="h-12 flex-1 rounded-lg bg-contest font-semibold text-white"
